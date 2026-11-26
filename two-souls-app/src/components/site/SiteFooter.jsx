@@ -1,9 +1,14 @@
 import { Link } from 'react-router-dom';
 import { Image } from '@/components/ui/image';
 
+import { phoneDigits, realEmail, realPhone, realUrl } from '@/lib/contact';
 export default function SiteFooter({ settings }) {
   const year = new Date().getFullYear();
-  const wa = (settings.whatsapp || '').replace(/[^\d]/g, '');
+  const wa = phoneDigits(settings.whatsapp);
+  const phone = realPhone(settings.contactPhone);
+  const email = realEmail(settings.supportEmail);
+  const socials = [['Instagram', settings.instagram], ['Facebook', settings.facebook], ['TikTok', settings.tiktok]]
+    .map(([label, url]) => [label, realUrl(url)]).filter(([, url]) => url);
 
   return (
     <footer className="bg-foreground text-background" style={{ backgroundColor: '#171717', color: '#F5F0E7' }}>
@@ -22,17 +27,13 @@ export default function SiteFooter({ settings }) {
               {settings.wordmark || settings.brandName}
             </p>
             <p className="mt-5 max-w-xs text-sm leading-relaxed opacity-70">{settings.brandDescription}</p>
-            <div className="mt-6 flex gap-5 text-[10px] uppercase tracking-[0.24em] opacity-70">
-              <a href={settings.instagram || '#'} target="_blank" rel="noreferrer" className="hover:opacity-100">
-                Instagram
-              </a>
-              <a href={settings.facebook || '#'} target="_blank" rel="noreferrer" className="hover:opacity-100">
-                Facebook
-              </a>
-              <a href={settings.tiktok || '#'} target="_blank" rel="noreferrer" className="hover:opacity-100">
-                TikTok
-              </a>
-            </div>
+            {socials.length ? (
+              <div className="mt-6 flex gap-5 text-[10px] uppercase tracking-[0.24em] opacity-70">
+                {socials.map(([label, url]) => (
+                  <a key={label} href={url} target="_blank" rel="noreferrer" className="hover:opacity-100">{label}</a>
+                ))}
+              </div>
+            ) : null}
           </div>
 
           <div>
@@ -63,8 +64,8 @@ export default function SiteFooter({ settings }) {
             <p className="eyebrow" style={{ color: '#C5A77A' }}>Contact</p>
             <ul className="mt-5 space-y-3 text-sm opacity-80">
               <li>{settings.address}</li>
-              <li><a href={`tel:${settings.contactPhone}`}>{settings.contactPhone}</a></li>
-              <li><a href={`mailto:${settings.supportEmail}`}>{settings.supportEmail}</a></li>
+              {phone ? <li><a href={`tel:${phone.replace(/[^\d+]/g, '')}`}>{phone}</a></li> : null}
+              {email ? <li><a href={`mailto:${email}`}>{email}</a></li> : null}
               {wa ? (
                 <li>
                   <a href={`https://wa.me/${wa}`} target="_blank" rel="noreferrer">

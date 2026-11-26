@@ -2,7 +2,10 @@ import { Link } from 'react-router-dom';
 import { Image } from '@/components/ui/image';
 import { useStorefront } from '@/lib/useStorefront';
 
+import { usePageTitle } from '@/lib/usePageTitle';
+import { realEmail, realPhone } from '@/lib/contact';
 export default function About() {
+  usePageTitle('About the house');
   const { content, settings } = useStorefront();
   const story = content.brandStory || {};
 
@@ -42,8 +45,14 @@ export default function About() {
           </div>
           <div>
             <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">Client care</p>
-            <p className="mt-2 text-sm">{settings.supportEmail}</p>
-            <p className="text-sm">{settings.contactPhone}</p>
+            {realEmail(settings.supportEmail) || realPhone(settings.contactPhone) ? (
+              <>
+                {realEmail(settings.supportEmail) ? <a href={`mailto:${realEmail(settings.supportEmail)}`} className="mt-2 block text-sm">{realEmail(settings.supportEmail)}</a> : null}
+                {realPhone(settings.contactPhone) ? <p className="text-sm">{realPhone(settings.contactPhone)}</p> : null}
+              </>
+            ) : (
+              <Link to="/track" className="link-underline mt-2 inline-block">Track an order</Link>
+            )}
           </div>
           <div>
             <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">Start here</p>

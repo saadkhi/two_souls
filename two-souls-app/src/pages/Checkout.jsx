@@ -7,6 +7,7 @@ import { shippingFor } from '@/lib/shipping';
 import { formatMoney, normalizePkPhone, PROVINCES } from '@/lib/format';
 import { Image } from '@/components/ui/image';
 
+import { usePageTitle } from '@/lib/usePageTitle';
 const EMPTY = {
   customerName: '', customerPhone: '', whatsapp: '', customerEmail: '',
   province: '', city: '', district: '', area: '', street: '', house: '',
@@ -14,6 +15,7 @@ const EMPTY = {
 };
 
 export default function Checkout() {
+  usePageTitle('Checkout');
   const { items, subtotal, clearCart } = useCart();
   const { settings } = useStorefront();
   const navigate = useNavigate();

@@ -3,7 +3,9 @@ import { Search } from 'lucide-react';
 import { storeApi } from '@/api/storeClient';
 import { ORDER_STATUS_LABELS, PAYMENT_STATUS_LABELS, formatDateTime, formatMoney } from '@/lib/format';
 
+import { usePageTitle } from '@/lib/usePageTitle';
 export default function TrackOrder() {
+  usePageTitle('Track your order');
   const [orderNumber, setOrderNumber] = useState('');
   const [phone, setPhone] = useState('');
   const [order, setOrder] = useState(null);

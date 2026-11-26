@@ -8,9 +8,10 @@ export const DEFAULT_SETTINGS = {
   brandDescription: 'Two Hearts, One Fragrance. A Pakistani fragrance house composing modern extraits and eaux de parfum in small, considered batches.',
   logoUrl: '/catalog/logo.png',
   faviconUrl: '',
-  supportEmail: 'care@ateliernoir.pk',
-  contactPhone: '+92 300 0000000',
-  whatsapp: '+92 300 0000000',
+  // Filled in from Admin → Settings; empty values are hidden on the site.
+  supportEmail: '',
+  contactPhone: '',
+  whatsapp: '',
   address: 'Lahore, Pakistan',
   dispatchCity: 'Lahore',
   dispatchAddress: '',
@@ -26,9 +27,9 @@ export const DEFAULT_SETTINGS = {
   taxEnabled: false,
   taxInclusive: true,
   defaultTaxRate: 0,
-  instagram: '#',
-  facebook: '#',
-  tiktok: '#',
+  instagram: '',
+  facebook: '',
+  tiktok: '',
 };
 
 export const DEFAULT_CONTENT = {

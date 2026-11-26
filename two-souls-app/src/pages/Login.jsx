@@ -12,7 +12,9 @@ import AuthLayout from "@/components/AuthLayout";
 import GoogleIcon from "@/components/GoogleIcon";
 import { safeReturnTo } from "@/lib/authReturnTo";
 
+import { usePageTitle } from '@/lib/usePageTitle';
 export default function Login() {
+  usePageTitle('Log in');
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { isServiceFailure, sampleProducts } from '@/lib/sampleCatalog';
 import { useSearchParams } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { SlidersHorizontal, X } from 'lucide-react';
@@ -8,6 +9,7 @@ import ProductCard from '@/components/site/ProductCard';
 import { Image } from '@/components/ui/image';
 import { formatMoney, productFromPrice, productStock, PROVINCES } from '@/lib/format';
 
+import { usePageTitle } from '@/lib/usePageTitle';
 const PAGE_SIZE = 12;
 
 const SORTS = [
@@ -40,6 +42,7 @@ export default function Shop() {
     if (!collectionSlug) return '';
     return collections.find((c) => c.slug === collectionSlug)?.name || '';
   }, [collectionSlug, collections]);
+  usePageTitle(collectionName || 'Shop the collection');
 
   useEffect(() => {
     let alive = true;
@@ -58,7 +61,11 @@ export default function Shop() {
         setProducts(result.items || []);
         setLoading(false);
       })
-      .catch(() => alive && setLoading(false));
+      .catch((error) => {
+        if (!alive) return;
+        if (isServiceFailure(error)) setProducts(sampleProducts(query));
+        setLoading(false);
+      });
 
     return () => {
       alive = false;

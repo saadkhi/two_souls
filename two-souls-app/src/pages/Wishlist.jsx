@@ -5,7 +5,9 @@ import { useWishlist } from '@/lib/wishlist';
 import { useStorefront } from '@/lib/useStorefront';
 import ProductCard from '@/components/site/ProductCard';
 
+import { usePageTitle } from '@/lib/usePageTitle';
 export default function Wishlist() {
+  usePageTitle('Your wishlist');
   const wishlist = useWishlist();
   const { settings } = useStorefront();
   const [products, setProducts] = useState([]);

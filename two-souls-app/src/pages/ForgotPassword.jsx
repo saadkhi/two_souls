@@ -7,7 +7,9 @@ import { Label } from "@/components/ui/label";
 import { Mail, ArrowLeft, Loader2 } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
 
+import { usePageTitle } from '@/lib/usePageTitle';
 export default function ForgotPassword() {
+  usePageTitle('Reset your password');
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);

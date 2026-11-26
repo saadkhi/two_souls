@@ -5,7 +5,9 @@ import { useCart } from '@/components/cart/CartContext';
 import { useStorefront } from '@/lib/useStorefront';
 import { formatMoney } from '@/lib/format';
 
+import { usePageTitle } from '@/lib/usePageTitle';
 export default function Cart() {
+  usePageTitle('Your bag');
   const { items, subtotal, updateQuantity, removeItem, count } = useCart();
   const { settings } = useStorefront();
   const symbol = settings.currencySymbol;

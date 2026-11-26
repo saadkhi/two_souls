@@ -7,7 +7,9 @@ import { Label } from "@/components/ui/label";
 import { Lock, Loader2, AlertTriangle } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
 
+import { usePageTitle } from '@/lib/usePageTitle';
 export default function ResetPassword() {
+  usePageTitle('Choose a new password');
   const [searchParams] = useSearchParams();
   const resetToken = searchParams.get("token");
 

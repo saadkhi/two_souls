@@ -92,6 +92,7 @@ const AuthenticatedApp = () => {
         <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
           <Route path="/account" element={<Account />} />
         </Route>
+        <Route path="*" element={<PageNotFound />} />
       </Route>
 
       <Route path="/admin" element={<AdminLayout />}>
@@ -109,7 +110,6 @@ const AuthenticatedApp = () => {
         <Route path="settings" element={<AdminSettings />} />
       </Route>
 
-      <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
 };

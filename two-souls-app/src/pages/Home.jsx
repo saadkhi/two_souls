@@ -7,8 +7,10 @@ import ScrollExperience from '@/components/site/ScrollExperience';
 import { buildNanoBananaPrompt } from '@/vendor/open-generative-ai/promptUtils';
 import './landing.css';
 
+import { usePageTitle } from '@/lib/usePageTitle';
 const filmBrief = buildNanoBananaPrompt('Two Souls Noir Oud perfume. Amber glass bottle with a dark sculpted cap, gold collar, subtle ripples on an obsidian surface. Slow orbit, drifting gold particles, restrained forest-green and warm amber palette. Seamless eight-second luxury perfume film.', 'Full-Frame Cine Digital', 'Classic Anamorphic', 50, 'f/1.4');
 export default function Home() {
+  usePageTitle('');
 
   const [paused, setPaused] = useState(false);
   const [film, setFilm] = useState(false);

@@ -6,6 +6,7 @@ import { useCart } from '@/components/cart/CartContext';
 import { useWishlist } from '@/lib/wishlist';
 import BrandMark from '@/components/site/BrandMark';
 
+import { phoneDigits, realPhone } from '@/lib/contact';
 const NAV = [
   { label: 'Shop All', to: '/shop' },
   { label: 'Men', to: '/shop?gender=Men' },
@@ -132,14 +133,18 @@ export default function SiteHeader({ settings }) {
                 </Link>
               </div>
             </nav>
-            <div className="border-t border-border px-6 py-5">
-              <a
-                href={`https://wa.me/${(settings.whatsapp || '').replace(/[^\d]/g, '')}`}
-                className="text-[11px] uppercase tracking-[0.22em]"
-              >
-                WhatsApp {settings.whatsapp}
-              </a>
-            </div>
+            {phoneDigits(settings.whatsapp) ? (
+              <div className="border-t border-border px-6 py-5">
+                <a
+                  href={`https://wa.me/${phoneDigits(settings.whatsapp)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[11px] uppercase tracking-[0.22em]"
+                >
+                  WhatsApp {realPhone(settings.whatsapp)}
+                </a>
+              </div>
+            ) : null}
           </div>
         </SheetContent>
       </Sheet>

@@ -2,6 +2,8 @@ import { useSearchParams } from 'react-router-dom';
 import { useStorefront } from '@/lib/useStorefront';
 import { formatDate } from '@/lib/format';
 
+import { usePageTitle } from '@/lib/usePageTitle';
+import { realEmail, realPhone } from '@/lib/contact';
 const SECTIONS = [
   { key: 'shipping', label: 'Shipping' },
   { key: 'returns', label: 'Returns & Exchanges' },
@@ -10,10 +12,13 @@ const SECTIONS = [
 ];
 
 export default function Policies() {
+  usePageTitle('Policies');
   const [params, setParams] = useSearchParams();
   const { content, settings } = useStorefront();
   const active = params.get('section') || 'shipping';
   const policies = content.policies || {};
+  const email = realEmail(settings.supportEmail);
+  const phone = realPhone(settings.contactPhone);
 
   return (
     <div className="mx-auto max-w-[1100px] px-5 py-14 lg:px-10 lg:py-20">
@@ -38,8 +43,11 @@ export default function Policies() {
       </div>
 
       <div className="mt-12 border-t border-border pt-6 text-xs text-muted-foreground">
-        <p>Questions? Write to {settings.supportEmail} or call {settings.contactPhone}.</p>
-        <p className="mt-2">Last updated {formatDate(new Date())}</p>
+        {email || phone ? (
+          <p>Questions? {email ? <>Write to <a href={`mailto:${email}`} className="underline">{email}</a></> : null}{email && phone ? ' or call ' : phone ? 'Call ' : ''}{phone}.</p>
+        ) : null}
+        {/* The date the owner last saved this content, never today's date. */}
+        {policies[active] && content.updated_date ? <p className="mt-2">Last updated {formatDate(content.updated_date)}</p> : null}
       </div>
     </div>
   );

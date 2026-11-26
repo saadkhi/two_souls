@@ -8,7 +8,9 @@ import { useStorefront } from '@/lib/useStorefront';
 import { useWishlist } from '@/lib/wishlist';
 import ProductCard from '@/components/site/ProductCard';
 import { formatMoney } from '@/lib/format';
+import { isServiceFailure, sampleProducts, sampleReviews } from '@/lib/sampleCatalog';
 
+import { usePageTitle } from '@/lib/usePageTitle';
 export default function ProductDetail() {
   const { slug } = useParams();
   const navigate = useNavigate();
@@ -23,28 +25,53 @@ export default function ProductDetail() {
   const [quantity, setQuantity] = useState(1);
   const [activeImage, setActiveImage] = useState(0);
 
+  const [loadError, setLoadError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
   useEffect(() => {
     let alive = true;
     setLoading(true);
+    setLoadError(false);
+    setProduct(null);
+    setReviews([]);
+    setRelated([]);
+    const show = (found, reviewRows, relatedRows) => {
+      setProduct(found);
+      setLoading(false);
+      if (!found) return;
+      const options = (found.variants || []).filter((v) => v.active !== false);
+      const preferred = options.find((v) => Number(v.stock) > 0) || options[0];
+      setVariantSku(preferred?.sku || '');
+      if (reviewRows) setReviews(reviewRows);
+      if (relatedRows) setRelated(relatedRows.filter((p) => p.id !== found.id).slice(0, 4));
+    };
     storeApi.entities.Product.filter({ slug, status: 'active' }).then((rows) => {
       if (!alive) return;
       const found = rows[0] || null;
-      setProduct(found);
-      setLoading(false);
-      if (found) {
-        const options = (found.variants || []).filter((v) => v.active !== false);
-        const preferred = options.find((v) => Number(v.stock) > 0) || options[0];
-        setVariantSku(preferred?.sku || '');
-        storeApi.entities.Review.filter({ productId: found.id, status: 'approved' }).then((r) => alive && setReviews(r));
-        storeApi.entities.Product.filter({ collection: found.collection, status: 'active' }, { limit: 8 }).then((res) => {
-          if (alive) setRelated((res.items || []).filter((p) => p.id !== found.id).slice(0, 4));
-        });
+      show(found);
+      if (!found) return;
+      // Extras are optional: a failure here must not break the product page.
+      storeApi.entities.Review.filter({ productId: found.id, status: 'approved' })
+        .then((r) => alive && setReviews(r)).catch(() => {});
+      storeApi.entities.Product.filter({ collection: found.collection, status: 'active' }, { limit: 8 })
+        .then((res) => { if (alive) setRelated((res.items || []).filter((p) => p.id !== found.id).slice(0, 4)); })
+        .catch(() => {});
+    }).catch((error) => {
+      if (!alive) return;
+      if (isServiceFailure(error)) {
+        // Without the store API the starter catalogue is the source of truth,
+        // so an unknown slug is simply "no longer listed".
+        const sample = sampleProducts({ slug, status: 'active' })[0] || null;
+        show(sample, sample && sampleReviews(sample), sample && sampleProducts({ collection: sample.collection, status: 'active' }, { limit: 8 }));
+      } else {
+        setLoading(false);
+        setLoadError(true);
       }
     });
     return () => {
       alive = false;
     };
-  }, [slug]);
+  }, [slug, attempt]);
 
   const variants = useMemo(() => product?.variants || [], [product]);
   const variant = variants.find((v) => v.sku === variantSku);
@@ -52,9 +79,23 @@ export default function ProductDetail() {
   const compareAt = variant?.salePrice ? Number(variant.price) : null;
   const stock = Number(variant?.stock || 0);
   const symbol = settings.currencySymbol;
+  usePageTitle(product?.name || (loading ? 'Fragrance' : 'Fragrance unavailable'), product?.description);
 
   if (loading) {
     return <div className="mx-auto max-w-[1600px] px-5 py-24 lg:px-10"><div className="h-80 animate-pulse bg-muted" /></div>;
+  }
+
+  if (loadError) {
+    return (
+      <div className="mx-auto max-w-xl px-5 py-32 text-center">
+        <h1 className="font-heading text-3xl">We couldn't load this fragrance</h1>
+        <p className="mt-4 text-sm text-muted-foreground">Please check your connection and try again.</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <button type="button" onClick={() => setAttempt((n) => n + 1)} className="btn-luxe">Try again</button>
+          <Link to="/shop" className="btn-luxe-ghost">Browse the collection</Link>
+        </div>
+      </div>
+    );
   }
 
   if (!product) {

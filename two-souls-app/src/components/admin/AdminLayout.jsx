@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { storeApi } from '@/api/storeClient';
 
+import { usePageTitle } from '@/lib/usePageTitle';
 const NAV = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/admin/products', label: 'Products', icon: Package },
@@ -22,6 +23,7 @@ const NAV = [
 ];
 
 export default function AdminLayout() {
+  usePageTitle('Owner portal');
   const [state, setState] = useState({ loading: true, user: null });
   const location = useLocation();
 

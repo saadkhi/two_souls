@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { storeApi } from '@/api/storeClient';
 import { ORDER_STATUS_LABELS, PAYMENT_STATUS_LABELS, formatDate, formatMoney, PROVINCES } from '@/lib/format';
 
+import { usePageTitle } from '@/lib/usePageTitle';
 const TABS = [
   { key: 'orders', label: 'My orders' },
   { key: 'addresses', label: 'Address book' },
@@ -15,6 +16,7 @@ const EMPTY_ADDRESS = {
 };
 
 export default function Account() {
+  usePageTitle('My account');
   const [tab, setTab] = useState('orders');
   const [user, setUser] = useState(null);
   const [orders, setOrders] = useState([]);

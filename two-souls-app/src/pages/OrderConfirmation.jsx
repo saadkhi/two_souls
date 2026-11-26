@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom';
 import { CheckCircle2 } from 'lucide-react';
 import { ORDER_STATUS_LABELS, PAYMENT_STATUS_LABELS, formatMoney, formatDate } from '@/lib/format';
 
+import { usePageTitle } from '@/lib/usePageTitle';
 export default function OrderConfirmation() {
+  usePageTitle('Order confirmed');
   const [order, setOrder] = useState(null);
 
   useEffect(() => {

@@ -10,6 +10,7 @@ import { MfaHeader, MfaNotice, MfaScreen, useAppInfo } from "@/components/MfaPar
 import { finishSignIn, resumeMfa, signInToManageMfa, signInWithProvider } from "@/lib/authMfaFlow";
 import { safeReturnTo } from "@/lib/authReturnTo";
 
+import { usePageTitle } from '@/lib/usePageTitle';
 const PROVIDERS = [
   { id: "google", flag: "enable_google_login", name: "Google" },
   { id: "microsoft", flag: "enable_microsoft_login", name: "Microsoft" },
@@ -20,6 +21,7 @@ const PROVIDERS = [
 // /mfa: finishes a Google, Microsoft, Facebook, Apple or SSO sign-in that needs a second step
 // (?mfa_code=…), and opened directly it is the two-factor authentication settings page.
 export default function Mfa() {
+  usePageTitle('Verify it’s you');
   const returnTo = safeReturnTo();
   const [challenge, setChallenge] = useState(null);
   const [managing, setManaging] = useState(null);
